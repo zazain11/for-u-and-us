@@ -115,6 +115,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 12px;
+      width: 100%;
       max-width: 480px;
       margin: 0 auto;
       background: rgba(24, 21, 31, 0.8);
@@ -618,7 +619,11 @@
     }
 
     @media (max-width: 500px) {
-      .timer-box { grid-template-columns: repeat(2, 1fr); }
+      .timer-box {
+        grid-template-columns: repeat(2, 1fr);
+        width: 100%;
+        max-width: 300px;
+      }
       .spidey-hang-wrapper { gap: 28px; }
     }
   </style>
@@ -647,22 +652,16 @@
       <!-- Spider-Man (Cowok) -->
       <div class="spidey-swing">
         <svg width="76" height="145" viewBox="0 0 80 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Web line -->
           <line x1="40" y1="0" x2="40" y2="75" stroke="#e2dce8" stroke-width="2" stroke-dasharray="3 2"/>
-          <!-- Torso/Shoulders upside down -->
           <path d="M22 65 C22 52, 58 52, 58 65 L54 88 L26 88 Z" fill="#c1121f"/>
           <path d="M30 65 L50 65 L47 86 L33 86 Z" fill="#1d3557"/>
-          <!-- Arms holding web -->
           <path d="M24 68 Q18 52 38 48" stroke="#c1121f" stroke-width="7" stroke-linecap="round"/>
           <path d="M56 68 Q62 52 42 48" stroke="#c1121f" stroke-width="7" stroke-linecap="round"/>
-          <!-- Upside down Head -->
           <ellipse cx="40" cy="104" rx="17" ry="21" fill="#d90429" stroke="#111" stroke-width="1.5"/>
-          <!-- Web pattern on mask -->
           <line x1="40" y1="83" x2="40" y2="125" stroke="#111" stroke-width="0.9" opacity="0.45"/>
           <line x1="23" y1="104" x2="57" y2="104" stroke="#111" stroke-width="0.9" opacity="0.45"/>
           <path d="M26 93 Q40 100 54 93" stroke="#111" stroke-width="0.9" opacity="0.45"/>
           <path d="M26 115 Q40 108 54 115" stroke="#111" stroke-width="0.9" opacity="0.45"/>
-          <!-- Spidey Eyes -->
           <path d="M27 103 Q33 98 37 107 Q31 111 27 103 Z" fill="#ffffff" stroke="#111" stroke-width="2"/>
           <path d="M53 103 Q47 98 43 107 Q49 111 53 103 Z" fill="#ffffff" stroke="#111" stroke-width="2"/>
         </svg>
@@ -671,21 +670,14 @@
       <!-- Spider-Gwen (Cewek) -->
       <div class="spidey-swing gwen">
         <svg width="76" height="135" viewBox="0 0 80 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Web line -->
           <line x1="40" y1="0" x2="40" y2="65" stroke="#e2dce8" stroke-width="2" stroke-dasharray="3 2"/>
-          <!-- Torso/Shoulders upside down -->
           <path d="M24 56 C24 45, 56 45, 56 56 L52 78 L28 78 Z" fill="#18151f"/>
           <path d="M31 56 L49 56 L47 76 L33 76 Z" fill="#f8f9fa"/>
-          <!-- Arms holding web -->
           <path d="M25 59 Q20 45 38 41" stroke="#f8f9fa" stroke-width="6.5" stroke-linecap="round"/>
           <path d="M55 59 Q60 45 42 41" stroke="#f8f9fa" stroke-width="6.5" stroke-linecap="round"/>
-          <!-- White Hood -->
           <path d="M20 86 C18 112, 30 122, 40 124 C50 122, 62 112, 60 86 L55 75 L25 75 Z" fill="#f8f9fa" stroke="#ff70a6" stroke-width="1.5"/>
-          <!-- Inner Pink Hood Lining -->
           <ellipse cx="40" cy="95" rx="16" ry="19" fill="#ff70a6"/>
-          <!-- Gwen Mask -->
           <ellipse cx="40" cy="95" rx="14.5" ry="17.5" fill="#ffffff"/>
-          <!-- Gwen Eyes -->
           <path d="M29 94 Q34 89 37.5 97 Q32 101 29 94 Z" fill="#ff70a6" stroke="#18151f" stroke-width="1.8"/>
           <path d="M51 94 Q46 89 42.5 97 Q48 101 51 94 Z" fill="#ff70a6" stroke="#18151f" stroke-width="1.8"/>
         </svg>
@@ -709,7 +701,7 @@
       </div>
     </header>
 
-    <!-- VINYL PLAYER (4 PILIHAN LAGU SESUAI REQUEST) -->
+    <!-- VINYL PLAYER (4 PILIHAN LAGU) -->
     <section class="vinyl-section">
       <div class="vinyl-disc" id="vinylDisc">
         <div class="vinyl-center"></div>
@@ -718,7 +710,6 @@
         <h3 id="songTitle">blue — yung kai (Where We Started)</h3>
         <p id="songStatus">Pick a soundtrack that matches your mood right now.</p>
 
-        <!-- 4 Tombol Pilihan Lagu -->
         <div class="track-list" id="trackButtons">
           <button class="track-btn active" onclick="selectSong(0)">1. blue (yung kai)</button>
           <button class="track-btn" onclick="selectSong(1)">2. Chuttamalle (Inst.)</button>
@@ -841,127 +832,4 @@
     <!-- MINI UNLOCK GATE FOR FINAL LETTER -->
     <section class="quiz-box" id="quizGate">
       <h3>One Last Thing Before the Final Letter 🔒</h3>
-      <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 6px;">
-        Type the nickname I always call you (hint: starts with <em>K</em>):
-      </p>
-      <input type="text" id="secretAnswer" class="quiz-input" placeholder="Type here..." />
-      <button class="btn-play" onclick="checkSecret()">Unlock Letter</button>
-      <p id="quizError" style="color: var(--accent-rose); font-size: 0.85rem; margin-top: 8px;"></p>
-    </section>
-
-    <!-- FINAL LETTER (HIDDEN UNTIL UNLOCKED) -->
-    <article class="final-letter hidden" id="finalLetter">
-      <h2>Happy 2nd Anniversary, Ma Kannaya ❤️</h2>
-      <p>
-        If I look back at everything we went through this past year, I won't pretend it was always smooth. We had our share of ups and downs, overthinking, silly pranks that turned serious, and days when the distance between Jakarta and India felt way too loud.
-      </p>
-      <p>
-        <strong>But we did it. We passed it.</strong> And that means more to me than a relationship that never had to fight for anything. Thank you for being patient with me, for staying when things got messy, and for making me feel chosen even from thousands of miles away.
-      </p>
-      <p>
-        Here's to growing stronger, communicating better, and finally closing this distance one day. Nenu ninnu chala premisthunnanu—always.
-      </p>
-      <div class="signature">Forever yours, Zaza ✨</div>
-    </article>
-  </div>
-
-  <!-- MODAL FOR OPEN WHEN -->
-  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
-    <div class="modal-paper">
-      <button class="modal-close" onclick="forceCloseModal()">×</button>
-      <h3 id="modalTitle" style="margin-bottom: 12px;">Title</h3>
-      <p id="modalBody" style="line-height: 1.7; font-size: 0.96rem;"></p>
-    </div>
-  </div>
-
-  <script>
-    // 1. Live Counter (Set tanggal jadian: 20 Des 2024)
-    const startDate = new Date("2024-12-20T00:00:00");
-
-    function updateTimer() {
-      const now = new Date();
-      const diff = now - startDate;
-      if (diff > 0) {
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        const minutes = Math.floor((diff / 1000 / 60) % 60);
-        const seconds = Math.floor((diff / 1000) % 60);
-
-        document.getElementById("days").textContent = days;
-        document.getElementById("hours").textContent = String(hours).padStart(2, "0");
-        document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
-        document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
-      }
-    }
-    setInterval(updateTimer, 1000);
-    updateTimer();
-
-    // 2. Vinyl Music Player (4 Pilihan Lagu)
-    const playlist = [
-      { title: "blue — yung kai (Where We Started)", file: "lagu1.mp3" },
-      { title: "Chuttamalle (Instrumental)", file: "lagu2.mp3" },
-      { title: "My Love Mine All Mine — Mitski", file: "lagu3.mp3" },
-      { title: "Kanthaswamy OST", file: "lagu4.mp3" }
-    ];
-
-    const music = document.getElementById("bgMusic");
-    const disc = document.getElementById("vinylDisc");
-    const playBtn = document.getElementById("playBtn");
-    const songTitle = document.getElementById("songTitle");
-    const songStatus = document.getElementById("songStatus");
-
-    function selectSong(index) {
-      music.src = playlist[index].file;
-      songTitle.textContent = playlist[index].title;
-
-      const trackBtns = document.querySelectorAll("#trackButtons .track-btn");
-      trackBtns.forEach((btn, i) => {
-        btn.classList.toggle("active", i === index);
-      });
-
-      music.play().then(() => {
-        disc.classList.add("playing");
-        playBtn.textContent = "❚❚ Pause Song";
-        songStatus.textContent = "Now spinning ♪";
-      }).catch(() => {
-        songStatus.textContent = `Pastikan file '${playlist[index].file}' sudah di-upload ya!`;
-      });
-    }
-
-    function toggleMusic() {
-      if (music.paused) {
-        music.play().then(() => {
-          disc.classList.add("playing");
-          playBtn.textContent = "❚❚ Pause Song";
-          songStatus.textContent = "Now spinning ♪";
-        }).catch(() => {
-          songStatus.textContent = "Pastikan file 'lagu1.mp3' sudah ada di folder/GitHub ya!";
-        });
-      } else {
-        music.pause();
-        disc.classList.remove("playing");
-        playBtn.textContent = "▶ Play Song";
-        songStatus.textContent = "Paused.";
-      }
-    }
-
-    // 2B. Swipeable Polaroid Carousel Logic
-    const carousel = document.getElementById("polaroidCarousel");
-    const dotsContainer = document.getElementById("carouselDots");
-    const slides = carousel.querySelectorAll(".polaroid");
-
-    slides.forEach((_, idx) => {
-      const dot = document.createElement("div");
-      dot.className = "dot" + (idx === 0 ? " active" : "");
-      dot.onclick = () => goToSlide(idx);
-      dotsContainer.appendChild(dot);
-    });
-
-    function goToSlide(index) {
-      const slideWidth = carousel.clientWidth + 24;
-      carousel.scrollTo({ left: index * slideWidth, behavior: "smooth" });
-    }
-
-    function moveSlide(step) {
-      const slideWidth = carousel.clientWidth + 24;
-      const currentIdx = Math.round(carousel.scrollLeft /
+      <p style="color: var(--text-muted); font-size:
