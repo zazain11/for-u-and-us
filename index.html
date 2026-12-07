@@ -579,10 +579,11 @@
       display: none;
     }
 
-    /* Time-Lock Overlay */
+    /* Time-Lock Overlay & Anti-Glitch Scroll Lock */
     .timelock-screen {
       position: fixed;
       inset: 0;
+      min-height: 100dvh;
       background: radial-gradient(circle at center, #221629 0%, #0b090e 85%);
       z-index: 9999;
       display: flex;
@@ -594,6 +595,15 @@
     }
 
     .timelock-screen.unlocked {
+      display: none;
+    }
+
+    body.locked {
+      overflow: hidden;
+      height: 100dvh;
+    }
+
+    body.locked .container {
       display: none;
     }
 
@@ -628,7 +638,7 @@
     }
   </style>
 </head>
-<body>
+<body class="locked">
 
   <!-- TIME-LOCK SCREEN (TERKUNCI SAMPAI 20 DES 2026) -->
   <div class="timelock-screen" id="timelockScreen">
@@ -832,4 +842,226 @@
     <!-- MINI UNLOCK GATE FOR FINAL LETTER -->
     <section class="quiz-box" id="quizGate">
       <h3>One Last Thing Before the Final Letter 🔒</h3>
-      <p style="color: var(--text-muted); font-size:
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 6px;">
+        Type the nickname I always call you (hint: starts with <em>K</em>):
+      </p>
+      <input type="text" id="secretAnswer" class="quiz-input" placeholder="Type here..." />
+      <button class="btn-play" onclick="checkSecret()">Unlock Letter</button>
+      <p id="quizError" style="color: var(--accent-rose); font-size: 0.85rem; margin-top: 8px;"></p>
+    </section>
+
+    <!-- FINAL LETTER (HIDDEN UNTIL UNLOCKED) -->
+    <article class="final-letter hidden" id="finalLetter">
+      <h2>Happy 2nd Anniversary, Ma Kannaya ❤️</h2>
+      <p>
+        If I look back at everything we went through this past year, I won't pretend it was always smooth. We had our share of ups and downs, overthinking, silly pranks that turned serious, and days when the distance between Jakarta and India felt way too loud.
+      </p>
+      <p>
+        <strong>But we did it. We passed it.</strong> And that means more to me than a relationship that never had to fight for anything. Thank you for being patient with me, for staying when things got messy, and for making me feel chosen even from thousands of miles away.
+      </p>
+      <p>
+        Here's to growing stronger, communicating better, and finally closing this distance one day. Nenu ninnu chala premisthunnanu—always.
+      </p>
+      <div class="signature">Forever yours, Zaza ✨</div>
+    </article>
+  </div>
+
+  <!-- MODAL FOR OPEN WHEN -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal-paper">
+      <button class="modal-close" onclick="forceCloseModal()">×</button>
+      <h3 id="modalTitle" style="margin-bottom: 12px;">Title</h3>
+      <p id="modalBody" style="line-height: 1.7; font-size: 0.96rem;"></p>
+    </div>
+  </div>
+
+  <script>
+    // 1. Live Counter (Set tanggal jadian: 20 Des 2024 - Universal UTC)
+    const startTime = Date.UTC(2024, 11, 19, 18, 30, 0);
+
+    function updateTimer() {
+      const now = Date.now();
+      const diff = now - startTime;
+      if (diff > 0) {
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("days").textContent = days;
+        document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+        document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+        document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+      }
+    }
+    setInterval(updateTimer, 1000);
+    updateTimer();
+
+    // 2. Vinyl Music Player (4 Pilihan Lagu)
+    const playlist = [
+      { title: "blue — yung kai (Where We Started)", file: "lagu1.mp3" },
+      { title: "Chuttamalle (Instrumental)", file: "lagu2.mp3" },
+      { title: "My Love Mine All Mine — Mitski", file: "lagu3.mp3" },
+      { title: "Kanthaswamy OST", file: "lagu4.mp3" }
+    ];
+
+    const music = document.getElementById("bgMusic");
+    const disc = document.getElementById("vinylDisc");
+    const playBtn = document.getElementById("playBtn");
+    const songTitle = document.getElementById("songTitle");
+    const songStatus = document.getElementById("songStatus");
+
+    function selectSong(index) {
+      music.src = playlist[index].file;
+      songTitle.textContent = playlist[index].title;
+
+      const trackBtns = document.querySelectorAll("#trackButtons .track-btn");
+      trackBtns.forEach((btn, i) => {
+        btn.classList.toggle("active", i === index);
+      });
+
+      music.play().then(() => {
+        disc.classList.add("playing");
+        playBtn.textContent = "❚❚ Pause Song";
+        songStatus.textContent = "Now spinning ♪";
+      }).catch(() => {
+        songStatus.textContent = `Pastikan file '${playlist[index].file}' sudah di-upload ya!`;
+      });
+    }
+
+    function toggleMusic() {
+      if (music.paused) {
+        music.play().then(() => {
+          disc.classList.add("playing");
+          playBtn.textContent = "❚❚ Pause Song";
+          songStatus.textContent = "Now spinning ♪";
+        }).catch(() => {
+          songStatus.textContent = "Pastikan file 'lagu1.mp3' sudah ada di folder/GitHub ya!";
+        });
+      } else {
+        music.pause();
+        disc.classList.remove("playing");
+        playBtn.textContent = "▶ Play Song";
+        songStatus.textContent = "Paused.";
+      }
+    }
+
+    // 2B. Swipeable Polaroid Carousel Logic
+    const carousel = document.getElementById("polaroidCarousel");
+    const dotsContainer = document.getElementById("carouselDots");
+    const slides = carousel.querySelectorAll(".polaroid");
+
+    slides.forEach((_, idx) => {
+      const dot = document.createElement("div");
+      dot.className = "dot" + (idx === 0 ? " active" : "");
+      dot.onclick = () => goToSlide(idx);
+      dotsContainer.appendChild(dot);
+    });
+
+    function goToSlide(index) {
+      const slideWidth = carousel.clientWidth + 24;
+      carousel.scrollTo({ left: index * slideWidth, behavior: "smooth" });
+    }
+
+    function moveSlide(step) {
+      const slideWidth = carousel.clientWidth + 24;
+      const currentIdx = Math.round(carousel.scrollLeft / slideWidth);
+      const nextIdx = (currentIdx + step + slides.length) % slides.length;
+      goToSlide(nextIdx);
+    }
+
+    carousel.addEventListener("scroll", () => {
+      const slideWidth = carousel.clientWidth + 24;
+      const activeIdx = Math.round(carousel.scrollLeft / slideWidth);
+      document.querySelectorAll(".dot").forEach((d, i) => {
+        d.classList.toggle("active", i === activeIdx);
+      });
+    });
+
+    // 3. Open When Letters Data
+    const letters = [
+      {
+        title: "When You Miss Me 🌙",
+        body: "Look up at the same sky, take a deep breath, and remember that no matter how many kilometers are between us, my heart is always right beside you. Text me or call me—I'm always waiting for you."
+      },
+      {
+        title: "When Things Feel Heavy 🌧️",
+        body: "Even on days when we don't see eye to eye or life gets overwhelming, remember we're on the same team. We've survived every storm so far, and we'll get through this one too. Breathe, Kannaya."
+      },
+      {
+        title: "When You Need a Smile 🔥",
+        body: "Just reminding you that you're still my favorite person in the whole world (even when you're busy playing Free Fire). Go drink some water and smile—your girl in Jakarta is super proud of you!"
+      }
+    ];
+
+    function openLetter(index) {
+      document.getElementById("modalTitle").textContent = letters[index].title;
+      document.getElementById("modalBody").textContent = letters[index].body;
+      document.getElementById("modalOverlay").classList.add("active");
+    }
+
+    function forceCloseModal() {
+      document.getElementById("modalOverlay").classList.remove("active");
+    }
+
+    function closeModal(e) {
+      if (e.target.id === "modalOverlay") forceCloseModal();
+    }
+
+    // 4. Secret Quiz Gate
+    function checkSecret() {
+      const ans = document.getElementById("secretAnswer").value.trim().toLowerCase();
+      const error = document.getElementById("quizError");
+      if (ans.includes("kannaya") || ans.includes("kanaya")) {
+        document.getElementById("quizGate").classList.add("hidden");
+        const letter = document.getElementById("finalLetter");
+        letter.classList.remove("hidden");
+        letter.scrollIntoView({ behavior: "smooth" });
+      } else {
+        error.textContent = "Huh, u forgot?! TRY AGAIN!!";
+      }
+    }
+
+    // 5. Time-Lock Countdown ke 20 Desember 2026 (Universal UTC, anti-glitch di HP)
+    // 19 Des 2026 18:30 UTC = 20 Des 2026 00:00 IST (India) / 01:30 WIB
+    const unlockTime = Date.UTC(2026, 11, 19, 18, 30, 0); 
+    const lockScreen = document.getElementById("timelockScreen");
+
+    function unlockWebsite() {
+      lockScreen.classList.add("unlocked");
+      document.body.classList.remove("locked");
+    }
+
+    function checkTimeLock() {
+      const now = Date.now();
+      const diff = unlockTime - now;
+
+      if (diff <= 0) {
+        unlockWebsite();
+      } else {
+        document.body.classList.add("locked");
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / (1000 * 60)) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("lockDays").textContent = String(d).padStart(2, "0");
+        document.getElementById("lockHours").textContent = String(h).padStart(2, "0");
+        document.getElementById("lockMinutes").textContent = String(m).padStart(2, "0");
+        document.getElementById("lockSeconds").textContent = String(s).padStart(2, "0");
+      }
+    }
+    setInterval(checkTimeLock, 1000);
+    checkTimeLock();
+
+    // Pintu rahasia buat Zaza preview: klik ikon gembok 🔒 20 kali berturut-turut
+    let tapCount = 0;
+    document.getElementById("secretBypass").addEventListener("click", () => {
+      tapCount++;
+      if (tapCount >= 20) {
+        unlockWebsite();
+      }
+    });
+  </script>
+</body>
+</html>
